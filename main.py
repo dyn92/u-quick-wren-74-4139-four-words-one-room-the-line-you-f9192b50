@@ -17,7 +17,18 @@ import os
 LINE = "I thought you'd left."
 
 
+def validate(line: str) -> None:
+    """The gate allows 1-140 characters; the bounty asks for four words."""
+    if not line or line != line.strip():
+        raise ValueError("entry must be non-empty text with no surrounding whitespace")
+    if len(line) > 140:
+        raise ValueError("entry is over 140 characters")
+    if len(line.split()) != 4:
+        raise ValueError("entry must be exactly four words")
+
+
 def main() -> None:
+    validate(LINE)
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
